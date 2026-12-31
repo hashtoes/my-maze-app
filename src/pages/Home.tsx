@@ -26,6 +26,7 @@ const Home: React.FC = () => {
     const { playerPos, movePlayer, resetPlayer, isGoalReached } = usePlayer(maze);
     const [showMaze, setShowMaze] = useState(false);
     const [showPlayer, setShowPlayer] = useState(true);
+    const [showDirection, setShowDirection] = useState(false);
 
     const handleReset = useCallback(() => {
         const newMaze = generateMaze(rows, cols);
@@ -33,6 +34,13 @@ const Home: React.FC = () => {
         resetPlayer();
     }, [rows, cols, resetPlayer]);
     const currentCell = maze[playerPos.y][playerPos.x];
+
+    const northArrow = {
+        up: '↑',
+        down: '↓',
+        right: '←',
+        left: '→',
+    }[playerPos.dir];
 
     const adjustedCell = useMemo(
         () => playerPointOfViewCell(currentCell, playerPos.dir),
@@ -58,6 +66,19 @@ const Home: React.FC = () => {
                     onChange={(event) => setShowPlayer(event.currentTarget.checked)}
                 />
                 現在地を表示
+            </label>
+            <label style={{ marginBottom: '12px', display: 'block' }}>
+                <input
+                    type="checkbox"
+                    checked={showDirection}
+                    onChange={(event) => setShowDirection(event.currentTarget.checked)}
+                />
+                方角を表示
+                {showDirection && (
+                    <span aria-label="北（yの正方向）" title="北（yの正方向）" style={{ marginLeft: '8px' }}>
+                        {northArrow}
+                    </span>
+                )}
             </label>
             <CurrentView adjustedCell={adjustedCell} />
             <MoveControls
