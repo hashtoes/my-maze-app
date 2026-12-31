@@ -25,6 +25,7 @@ const Home: React.FC = () => {
     const [maze, setMaze] = useState(() => generateMaze(rows, cols));
     const { playerPos, movePlayer, resetPlayer, isGoalReached } = usePlayer(maze);
     const [showMaze, setShowMaze] = useState(false);
+    const [showPlayer, setShowPlayer] = useState(true);
 
     const handleReset = useCallback(() => {
         const newMaze = generateMaze(rows, cols);
@@ -41,14 +42,22 @@ const Home: React.FC = () => {
     return (
         <div>
             <h3>{rows} x {cols}</h3>
-            {showMaze && <MazeGrid maze={maze} playerPos={playerPos} />}
+            {showMaze && <MazeGrid maze={maze} playerPos={playerPos} showPlayer={showPlayer} />}
             <label style={{ marginBottom: '12px', display: 'block' }}>
                 <input
                     type="checkbox"
                     checked={showMaze}
-                    onChange={() => setShowMaze(!showMaze)}
+                    onChange={(event) => setShowMaze(event.currentTarget.checked)}
                 />
                 迷路を表示
+            </label>
+            <label style={{ marginBottom: '12px', display: 'block' }}>
+                <input
+                    type="checkbox"
+                    checked={showPlayer}
+                    onChange={(event) => setShowPlayer(event.currentTarget.checked)}
+                />
+                現在地を表示
             </label>
             <CurrentView adjustedCell={adjustedCell} />
             <MoveControls

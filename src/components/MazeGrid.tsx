@@ -6,8 +6,9 @@ import './MazeGrid.css';
 interface MazeGridProps {
     maze: Cell[][];
     playerPos: { x: number; y: number };
+    showPlayer: boolean;
 }
-const MazeGrid: React.FC<MazeGridProps> = ({ maze, playerPos }) => {
+const MazeGrid: React.FC<MazeGridProps> = ({ maze, playerPos, showPlayer }) => {
     const height = maze.length;
 
     return (
@@ -38,7 +39,7 @@ const MazeGrid: React.FC<MazeGridProps> = ({ maze, playerPos }) => {
                                         fontWeight: 'bold',
                                     }}
                                 >
-                                    {isPlayer ? 'x' : ''}
+                                    {isPlayer && showPlayer ? 'x' : ''}
                                 </div>
                             );
                         })}
