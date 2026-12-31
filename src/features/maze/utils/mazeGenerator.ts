@@ -24,6 +24,8 @@ export const generateMaze = (
   _branchFactor: number = 0.8,
   goalBias: number = 0.2,
 ): Cell[][] => {
+  void _branchFactor;
+
   if (width < 1 || height < 1) {
     throw new Error("Maze dimensions must be at least 1x1");
   }
